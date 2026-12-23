@@ -233,7 +233,12 @@ CRAIC-bluetooth-car/
 ├── ServoTimer2.cpp                   # 基于 Timer2 的舵机驱动
 ├── ServoTimer2.h
 ├── docs/
-│   └── wiring-schematic.svg          # 接线示意图（非实物照片）
+│   ├── wiring-schematic.svg        # 源码整理的接线示意图（非实物照片）
+│   ├── development-history.md      # 开发历程与版本时间线
+│   ├── design/                     # 设计与结构说明
+│   ├── parts/                      # 独立模块说明
+│   ├── verification/               # 编译与验证记录
+│   └── history-assets/             # 场地视频截帧（仅供场地参考）          # 接线示意图（非实物照片）
 └── .github/workflows/
     └── compile.yml                   # 用 arduino-cli 编译 Uno 目标
 ```
@@ -287,7 +292,7 @@ CRAIC 全地形小车是合作项目。这里记录的是蓝牙遥控小车程�
 
 ## 已知限制
 
-- 仓库没有单独的实物照片；场地视频截帧见 `docs/history-assets/`（仅供场地参考）、实测接线图和 OLED 画面。示意图不能代替实拍。
+- 仓库没有单独的实物照片、实测接线图和 OLED 画面；`docs/history-assets/` 里是场地视频截帧，仅供场地参考。示意图不能代替实拍。
 - 文档目标板是 Arduino Uno。Mega 可以编译通过，但脚 17 与 A3 的对应关系和 Uno 不同，不能按本文引脚表直接接线。
 - `Q` 扫描在 `gm65_read()` 里阻塞等待，直到收到非空数据；等待期间心跳检测和后续指令都不会运行。
 - 心跳超时后会停车，但 OLED 不一定马上改成停止画面。
