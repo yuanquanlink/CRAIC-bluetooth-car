@@ -1,0 +1,31 @@
+name: Compile firmware
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  uno:
+    name: arduino-cli compile (Uno)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib update-index
+          arduino-cli lib install "Adafruit SSD1306" "Adafruit GFX Library"
+
+      - name: Compile Bluetooth_Telecontrol_Car for Arduino Uno
+        run: |
+          sketch_dir="$RUNNER_TEMP/Bluetooth_Telecontrol_Car"
+          mkdir -p "$sketch_dir"
+          cp ./*.ino ./*.cpp ./*.h "$sketch_dir/"
+          arduino-cli compile --fqbn arduino:avr:uno --warnings default "$sketch_dir"

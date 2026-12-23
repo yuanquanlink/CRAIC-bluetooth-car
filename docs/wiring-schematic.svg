@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="860" viewBox="0 0 1180 860" role="img" aria-labelledby="title desc">
+  <title id="title">CRAIC 蓝牙遥控小车接线示意图</title>
+  <desc id="desc">根据仓库引脚表和源码绘制的信号连接示意图，不是实物照片，也不是实测接线图。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f4ee; }
+      .banner { fill: #8b1e1e; }
+      .banner-text { fill: #fff; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 22px; font-weight: 700; }
+      .sub { fill: #5c5346; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 13px; }
+      .box { fill: #fff; stroke: #2c333a; stroke-width: 1.6; }
+      .mcu { fill: #1f4e79; stroke: #16385a; stroke-width: 1.6; }
+      .mcu-text { fill: #fff; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 16px; font-weight: 700; }
+      .label { fill: #1f2933; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 14px; font-weight: 700; }
+      .small { fill: #334155; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 12px; }
+      .pin { fill: #0f172a; font-family: "DejaVu Sans Mono", "WenQuanYi Micro Hei Mono", monospace; font-size: 12px; }
+      .wire { fill: none; stroke-width: 2; }
+      .note { fill: #7a2e0e; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 12px; }
+      .footer { fill: #475569; font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1180" height="860"/>
+  <rect class="banner" x="0" y="0" width="1180" height="64"/>
+  <text class="banner-text" x="28" y="30">接线示意图（非实物照片）</text>
+  <text class="banner-text" x="28" y="52" font-size="13" font-weight="400">依据仓库引脚定义与源码绘制，只表示信号对应关系，不能当作实测接线图或 PCB 图</text>
+
+  <!-- MCU -->
+  <rect class="mcu" x="455" y="250" width="270" height="300" rx="10"/>
+  <text class="mcu-text" x="590" y="282" text-anchor="middle">Arduino Uno</text>
+  <text class="mcu-text" x="590" y="304" text-anchor="middle" font-size="12" font-weight="400">ATmega328P · 引脚按 Uno 编号</text>
+  <text class="pin" x="475" y="338" fill="#dbeafe">D0 RX  ← 蓝牙 TX</text>
+  <text class="pin" x="475" y="358" fill="#dbeafe">D1 TX  → 蓝牙 RX</text>
+  <text class="pin" x="475" y="378" fill="#dbeafe">D2 TX  → GM65 RX</text>
+  <text class="pin" x="475" y="398" fill="#dbeafe">D3     → 舵机1 大臂</text>
+  <text class="pin" x="475" y="418" fill="#dbeafe">D4     → 舵机2 小臂</text>
+  <text class="pin" x="475" y="438" fill="#dbeafe">D5/D6  → 左电机 IN1/IN2</text>
+  <text class="pin" x="475" y="458" fill="#dbeafe">D8     → 舵机3 夹爪</text>
+  <text class="pin" x="475" y="478" fill="#dbeafe">D9/D10 → 右电机 IN1/IN2</text>
+  <text class="pin" x="475" y="498" fill="#dbeafe">A3 RX  ← GM65 TX</text>
+  <text class="pin" x="475" y="518" fill="#dbeafe">A4 SDA ↔ OLED SDA</text>
+  <text class="pin" x="475" y="538" fill="#dbeafe">A5 SCL ↔ OLED SCL</text>
+
+  <!-- Bluetooth -->
+  <rect class="box" x="40" y="96" width="250" height="118" rx="8"/>
+  <text class="label" x="56" y="122">蓝牙模块 HC-05 / HC-06</text>
+  <text class="small" x="56" y="144">硬件串口透传，9600 bps</text>
+  <text class="pin" x="56" y="168">TX → Arduino D0（RX）</text>
+  <text class="pin" x="56" y="188">RX ← Arduino D1（TX）</text>
+  <path class="wire" d="M290 155 H370 V338 H455" stroke="#2563eb"/>
+
+  <!-- GM65 -->
+  <rect class="box" x="40" y="250" width="250" height="138" rx="8"/>
+  <text class="label" x="56" y="276">GM65 二维码模块</text>
+  <text class="small" x="56" y="298">SoftwareSerial，9600 bps</text>
+  <text class="pin" x="56" y="322">TX → Arduino A3（代码脚 17）</text>
+  <text class="pin" x="56" y="342">RX ← Arduino D2</text>
+  <text class="small" x="56" y="366">交叉连接：模块 TX 接主控 RX</text>
+  <path class="wire" d="M290 318 H455" stroke="#059669"/>
+
+  <!-- OLED -->
+  <rect class="box" x="40" y="424" width="250" height="118" rx="8"/>
+  <text class="label" x="56" y="450">OLED SSD1306 128×64</text>
+  <text class="small" x="56" y="472">I2C，地址 0x3C</text>
+  <text class="pin" x="56" y="496">SDA ↔ Arduino A4</text>
+  <text class="pin" x="56" y="516">SCL ↔ Arduino A5</text>
+  <path class="wire" d="M290 482 H455" stroke="#7c3aed"/>
+
+  <!-- Motors -->
+  <rect class="box" x="860" y="96" width="280" height="168" rx="8"/>
+  <text class="label" x="876" y="122">电机驱动 + 左右减速电机</text>
+  <text class="small" x="876" y="144">代码对 IN 脚做 analogWrite PWM</text>
+  <text class="pin" x="876" y="168">左电机 IN1 / IN2 ← D5 / D6</text>
+  <text class="pin" x="876" y="188">右电机 IN1 / IN2 ← D9 / D10</text>
+  <text class="small" x="876" y="214">差速驱动；后轮为万向从动轮</text>
+  <text class="note" x="876" y="238">驱动板型号代码未区分 L298N / L9110S</text>
+  <path class="wire" d="M725 338 V180 H860" stroke="#dc2626"/>
+
+  <!-- Servos -->
+  <rect class="box" x="860" y="300" width="280" height="168" rx="8"/>
+  <text class="label" x="876" y="326">三自由度机械臂舵机</text>
+  <text class="small" x="876" y="348">ServoTimer2，信号线接数字脚</text>
+  <text class="pin" x="876" y="372">舵机1 大臂 MG996R ← D3</text>
+  <text class="pin" x="876" y="392">舵机2 小臂 MG996R ← D4</text>
+  <text class="pin" x="876" y="412">舵机3 夹爪 SG90   ← D8</text>
+  <text class="note" x="876" y="440">舵机电源脚代码未定义，需共地</text>
+  <path class="wire" d="M725 384 H860" stroke="#d97706"/>
+
+  <!-- Power note -->
+  <rect class="box" x="860" y="504" width="280" height="118" rx="8"/>
+  <text class="label" x="876" y="530">电源与共地（代码未给出）</text>
+  <text class="small" x="876" y="554">源码只定义了信号脚，没有写</text>
+  <text class="small" x="876" y="574">电池电压、稳压模块或舵机供电。</text>
+  <text class="small" x="876" y="594">实物供电请以作者补拍的照片为准。</text>
+
+  <!-- Legend / notes -->
+  <rect class="box" x="40" y="580" width="800" height="230" rx="8"/>
+  <text class="label" x="56" y="608">读图说明</text>
+  <text class="small" x="56" y="634">1. 蓝牙走 Arduino 硬件串口 Serial（D0/D1）。USB 下载程序时通常要先断开蓝牙模块，否则会抢占总线。</text>
+  <text class="small" x="56" y="658">2. GM65 在代码里写成 SoftwareSerial(17, 2)。Uno 上 17 就是 A3；Mega 的 A3 不是 17，不能直接套用本图。</text>
+  <text class="small" x="56" y="682">3. 原 README 引脚表写成「GM65 RX / TX = A3 / D2」，和 SoftwareSerial(rx=17, tx=2) 的方向不一致。本图按源码交叉连接。</text>
+  <text class="small" x="56" y="706">4. 电机代码没有操作驱动板使能脚。若使用 L298N，ENA/ENB 需要保持使能，常见做法是保留跳线帽。</text>
+  <text class="small" x="56" y="730">5. OLED 使用 Wire 默认 I2C 脚 A4/A5，地址 0x3C，与 OLed_Show.ino 一致。</text>
+  <text class="small" x="56" y="754">6. 本图没有画电源轨、电容、电平和机械安装位置。仓库目前没有实物照片、实测接线图或 OLED 实拍。</text>
+  <text class="note" x="56" y="786">请作者补拍：整车外观、主控与驱动板近景、机械臂、OLED 各状态画面、蓝牙模块与 GM65 接线特写。</text>
+
+  <text class="footer" x="28" y="840">CRAIC-bluetooth-car · 示意图文件 docs/wiring-schematic.svg · 不得当作实物照片使用</text>
+</svg>
