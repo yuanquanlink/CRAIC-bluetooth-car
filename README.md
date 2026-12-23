@@ -15,6 +15,7 @@
 [蓝牙指令表](#蓝牙指令表) ·
 [烧录与使用](#烧录与使用) ·
 [目录导览](#目录导览) ·
+[开发历程](#开发历程) ·
 [已知限制](#已知限制)
 
 ---
@@ -238,6 +239,34 @@ CRAIC-bluetooth-car/
 ```
 
 Arduino 会把同一草图目录下的多个 `.ino` 拼成一份程序。`ServoTimer2` 以 `.cpp` / `.h` 形式放在同一目录，由主程序 `#include "ServoTimer2.h"`。
+
+---
+
+## 开发历程
+
+CRAIC 全地形小车是合作项目。这里记录的是蓝牙遥控小车程序的版本变化：
+
+- 2026-04-28：早期版，第二路电机用舵机定时器脉冲驱动，已有心跳超时停车，附电脑端控制程序。
+- 2026-05-14：整合版 V2，整理结构，电机驱动统一为 PWM。
+- 2026-05-16：补充中文注释，新增机械臂点动和角度限制。
+- 2026-05-30：夹爪改为脉冲控制，显示改为百分比。
+- 2026-06-16：上传到 GitHub。
+
+- [开发历程](docs/development-history.md)
+
+**设计文档**
+
+- [控制设计整理](docs/design/control-design.md)
+
+**验证记录**
+
+- [验证记录说明](docs/verification/verification-notes.md)
+
+**有意思的小部分**
+
+- [夹爪从角度控制改为脉冲控制](docs/parts/gripper-pulse-control.md)
+- [心跳超时停车](docs/parts/heartbeat-timeout.md)
+- [电脑端图形控制程序](docs/parts/pc-controller.md)
 
 ---
 
